@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link src="style.css" type="stylesheet" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
     <title>Portfolio</title>
 </head>
 <body>
@@ -11,23 +11,36 @@
 <!-- HEADER   -->
 
     <header>
-
+    <script src="script.js" defer></script>
         <!--Navigation Bar-->
 
-       <nav>
-        <div id="logo" class="logoOfSam">
-            <em>SAM</em>
-        
-        <!--  Nav Links  -->
-        
-        </div>
-          <ul class="navBarLinks">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skill">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contacts">Contact</a></li>
-          </ul>
-       </nav>
+       <nav aria-label="Main navigation">
+
+    <a href="#" class="logoOfSam" aria-label="Sam - Home">
+        SAM.
+    </a>
+
+    <button
+        class="menuToggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <ul class="navBarLinks" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skill">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contacts">Contact</a></li>
+    </ul>
+
+</nav>
     </header>
     <main>
 
@@ -37,13 +50,13 @@
           <h1>Hi, I'm Sam!</h1>
           <h3>I build things with Code</h3>
           <h5>Learning, Experimenting, and turning ideas into real Projects</h5>
-          <button><a>View my Work</a></button>
-          <button><a>Contact me</a></button>
+           <a class="primaryButton" href="#projects">View My Work</a>
+           <a class="secondaryButton" href="#contacts">Contact Me</a>
         </div>
 
         <!--  ABOUT ME  -->
 
-        <div id="about" class="aboutMe">
+        <section id="about" class="aboutMe">
             <h3>About Me</h3>
             <!--ADD PICTURE OF ZORO HERE-->
 
@@ -51,8 +64,8 @@
         
         <!--  Skills  -->
 
-        </div>
-        <div id="skill" class="skills">
+        </section>
+        <section id="skill" class="skills">
             <h3>My Skills</h3>
             <ul>
                 <li><strong>HTML</strong></li>
@@ -62,26 +75,26 @@
         
         <!--  Projects  -->
 
-        </div>
-        <div id="projects" class="projects">
+        </section>
+        <section id="projects" class="projects">
             <h3>My Projects</h3>
            <div class="creditCardVal">
               <h4>Credit Card Validator</h4>
-              <button><a>Github</a></button>
+              <a class="projectLink" href="https://github.com/AlienFrom51/Credit-Card-Validator">View on GitHub →</a>
               <p>You can check the validation of any card via this Javascript</p>
            </div>
            <div class="mysteriousOrg">
               <h4>Mysterious Organism</h4>
-              <button><a>Github</a></button>
+              <a class="projectLink" href="YOUR_GITHUB_URL">View on GitHub →</a>
               <p>It just shits I did it for understanding by the way it's SHIT</p>
            </div>
            <div class="lifeCoach">
               <h4>Unqualified Life Coach</h4>
-              <button><a>Github</a></button>
+              <a class="projectLink" href="https://github.com/AlienFrom51/The-Unqualified-Life-Coach">View on GitHub →</a>
               <p>If you want to get a life Advice use this it'll destroy your life further</p>
            </div>
             
-        </div>
+        </section>
 
     </main>
     <footer id="contacts">
@@ -90,10 +103,10 @@
 
         <h3>Let's get in Touch</h3>
 
-        <button><a href="sam@sam.com">Contact Me</a></button>
+        <a class="primaryButton" href="mailto:sam@sam.com">Contact Me</a>
 
         <p>Copyrights, go ahead and copy it</p>
     </footer>
     
 </body>
-</html>
+</html>>

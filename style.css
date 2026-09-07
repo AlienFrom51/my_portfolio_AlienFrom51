@@ -1,0 +1,924 @@
+/* =========================================
+   RESET / GLOBAL
+========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    line-height: 1.6;
+
+    color: #f4f4f5;
+    background:
+        radial-gradient(
+            circle at 50% -20%,
+            rgba(124, 58, 237, 0.13),
+            transparent 35rem
+        ),
+        #09090b;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+:focus-visible {
+    outline: 3px solid #a78bfa;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+::selection {
+    background-color: #7c3aed;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+
+    background-color: rgba(9, 9, 11, 0.88);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+nav {
+    width: min(1200px, calc(100% - 3rem));
+    min-height: 72px;
+
+    margin-inline: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logoOfSam {
+    color: #a78bfa;
+
+    font-size: 1.5rem;
+    font-weight: 800;
+
+    letter-spacing: 0.08em;
+}
+
+.logoOfSam em {
+    font-style: normal;
+}
+
+.navBarLinks {
+    display: flex;
+    align-items: center;
+
+    gap: clamp(1rem, 3vw, 2.25rem);
+}
+
+.navBarLinks a {
+    position: relative;
+
+    display: inline-block;
+
+    padding-block: 0.5rem;
+
+    color: #a1a1aa;
+
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    transition:
+        color 180ms ease;
+}
+
+.navBarLinks a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background-color: #8b5cf6;
+
+    transform: scaleX(0);
+    transform-origin: right;
+
+    transition: transform 200ms ease;
+}
+
+.navBarLinks a:hover {
+    color: #ffffff;
+}
+
+.navBarLinks a:hover::after,
+.navBarLinks a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+
+/* =========================================
+   MAIN
+========================================= */
+
+main {
+    overflow: hidden;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.heroSection {
+    width: min(1200px, calc(100% - 3rem));
+
+    min-height: calc(100vh - 72px);
+
+    margin-inline: auto;
+    padding-block: clamp(6rem, 12vw, 10rem);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.heroSection h1 {
+    max-width: 900px;
+
+    margin-bottom: 1.25rem;
+
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    font-weight: 800;
+
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+
+    color: #fafafa;
+}
+
+.heroSection h3 {
+    margin-bottom: 1rem;
+
+    font-size: clamp(1.6rem, 4vw, 3rem);
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    color: #c4b5fd;
+}
+
+.heroSection h5 {
+    max-width: 650px;
+
+    margin-bottom: 2.5rem;
+
+    color: #a1a1aa;
+
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    font-weight: 400;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   HERO ACTIONS
+========================================= */
+
+.heroActions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 1rem;
+}
+
+
+/* =========================================
+   BUTTON / LINK COMPONENTS
+========================================= */
+
+.primaryButton,
+.secondaryButton {
+    min-height: 48px;
+
+    padding: 0.8rem 1.4rem;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 8px;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    transition:
+        transform 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.primaryButton {
+    color: #ffffff;
+    background-color: #7c3aed;
+
+    border: 1px solid #7c3aed;
+}
+
+.primaryButton:hover {
+    background-color: #6d28d9;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 30px rgba(124, 58, 237, 0.25);
+}
+
+.secondaryButton {
+    color: #e4e4e7;
+
+    background-color: transparent;
+
+    border: 1px solid #3f3f46;
+}
+
+.secondaryButton:hover {
+    color: #ffffff;
+
+    background-color: #18181b;
+    border-color: #71717a;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   SHARED SECTIONS
+========================================= */
+
+.aboutMe,
+.skills,
+.projects {
+    width: min(1200px, calc(100% - 3rem));
+
+    margin-inline: auto;
+
+    padding-block: clamp(5rem, 10vw, 8rem);
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.aboutMe > h3,
+.skills > h3,
+.projects > h3 {
+    margin-bottom: 3rem;
+
+    color: #fafafa;
+
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+
+    letter-spacing: -0.03em;
+}
+
+.aboutMe > h3::after,
+.skills > h3::after,
+.projects > h3::after {
+    content: "";
+
+    display: block;
+
+    width: 3rem;
+    height: 3px;
+
+    margin-top: 0.75rem;
+
+    border-radius: 999px;
+
+    background-color: #8b5cf6;
+}
+
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.aboutMe p {
+    max-width: 760px;
+
+    color: #a1a1aa;
+
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   SKILLS
+========================================= */
+
+.skills ul {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 1rem;
+}
+
+.skills li {
+    min-width: 130px;
+
+    padding: 1rem 1.5rem;
+
+    color: #d4d4d8;
+
+    text-align: center;
+
+    background-color: rgba(24, 24, 27, 0.75);
+
+    border: 1px solid #27272a;
+    border-radius: 10px;
+
+    transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        background-color 180ms ease;
+}
+
+.skills li:hover {
+    transform: translateY(-3px);
+
+    border-color: #7c3aed;
+
+    background-color: #18181b;
+}
+
+
+/* =========================================
+   PROJECTS
+========================================= */
+
+.projects {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 1.5rem;
+}
+
+.projects > h3 {
+    grid-column: 1 / -1;
+}
+
+.creditCardVal,
+.mysteriousOrg,
+.lifeCoach {
+    min-height: 310px;
+
+    padding: 2rem;
+
+    display: flex;
+    flex-direction: column;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24, 24, 27, 0.95),
+            rgba(15, 15, 18, 0.95)
+        );
+
+    border: 1px solid #27272a;
+    border-radius: 14px;
+
+    transition:
+        transform 200ms ease,
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+}
+
+.creditCardVal:hover,
+.mysteriousOrg:hover,
+.lifeCoach:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(139, 92, 246, 0.7);
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.projects h4 {
+    margin-bottom: 1rem;
+
+    color: #f4f4f5;
+
+    font-size: 1.3rem;
+    font-weight: 650;
+}
+
+.projects p {
+    margin-top: 1.5rem;
+
+    color: #a1a1aa;
+
+    line-height: 1.75;
+}
+
+.projectLink {
+    width: fit-content;
+
+    margin-top: auto;
+    padding-top: 2rem;
+
+    color: #c4b5fd;
+
+    font-weight: 600;
+
+    transition: color 180ms ease;
+}
+
+.projectLink:hover {
+    color: #ffffff;
+}
+
+
+/* =========================================
+   FOOTER / CONTACT
+========================================= */
+
+footer {
+    min-height: 420px;
+
+    padding: 6rem 1.5rem 2rem;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background-color: #070709;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+footer h3 {
+    margin-bottom: 2rem;
+
+    color: #fafafa;
+
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 750;
+
+    letter-spacing: -0.04em;
+}
+
+footer .primaryButton {
+    margin-bottom: 5rem;
+}
+
+footer p {
+    color: #71717a;
+
+    font-size: 0.85rem;
+}
+
+
+/* =========================================
+   LARGE DESKTOP
+   1440px+
+========================================= */
+
+@media screen and (min-width: 1440px) {
+
+    nav,
+    .heroSection,
+    .aboutMe,
+    .skills,
+    .projects {
+        width: min(1280px, calc(100% - 6rem));
+    }
+
+    .projects {
+        gap: 2rem;
+    }
+
+}
+
+
+/* =========================================
+   LAPTOP / SMALL DESKTOP
+   <= 1100px
+========================================= */
+
+@media screen and (max-width: 1100px) {
+
+    .projects {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================
+   TABLET
+   <= 800px
+========================================= */
+
+@media screen and (max-width: 800px) {
+
+    nav,
+    .heroSection,
+    .aboutMe,
+    .skills,
+    .projects {
+        width: min(100% - 2.5rem, 1200px);
+    }
+
+    nav {
+        min-height: 68px;
+    }
+
+    .navBarLinks {
+        gap: 1.25rem;
+    }
+
+    .heroSection {
+        min-height: auto;
+
+        padding-block: 7rem;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+    }
+
+    .creditCardVal,
+    .mysteriousOrg,
+    .lifeCoach {
+        min-height: 260px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+   <= 600px
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    nav,
+    .heroSection,
+    .aboutMe,
+    .skills,
+    .projects {
+        width: calc(100% - 2rem);
+    }
+
+    nav {
+        min-height: 64px;
+    }
+
+    .logoOfSam {
+        font-size: 1.25rem;
+    }
+
+    /*
+       Temporary mobile navigation.
+
+       Once we add JavaScript, we'll replace this
+       with an accessible hamburger menu.
+    */
+
+    .navBarLinks {
+        gap: 0.75rem;
+    }
+
+    .navBarLinks a {
+        font-size: 0.75rem;
+    }
+
+    .heroSection {
+        padding-block: 6rem;
+    }
+
+    .heroSection h1 {
+        font-size: clamp(3rem, 16vw, 4.5rem);
+    }
+
+    .heroSection h3 {
+        font-size: 1.5rem;
+    }
+
+    .heroActions {
+        width: 100%;
+    }
+
+    .primaryButton,
+    .secondaryButton {
+        flex: 1;
+    }
+
+    .aboutMe,
+    .skills,
+    .projects {
+        padding-block: 5rem;
+    }
+
+    .skills ul {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        width: 100%;
+    }
+
+    .skills li {
+        min-width: 0;
+    }
+
+    .creditCardVal,
+    .mysteriousOrg,
+    .lifeCoach {
+        min-height: 280px;
+        padding: 1.5rem;
+    }
+
+    footer {
+        min-height: 350px;
+        padding-inline: 1rem;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+   <= 420px
+========================================= */
+
+@media screen and (max-width: 420px) {
+
+    .navBarLinks {
+        gap: 0.5rem;
+    }
+
+    .navBarLinks a {
+        font-size: 0.7rem;
+    }
+
+    .heroActions {
+        flex-direction: column;
+    }
+
+    .primaryButton,
+    .secondaryButton {
+        width: 100%;
+    }
+
+    .skills ul {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY:
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* =========================================
+   TOUCH DEVICES
+========================================= */
+
+@media (hover: none) {
+
+    .creditCardVal:hover,
+    .mysteriousOrg:hover,
+    .lifeCoach:hover,
+    .skills li:hover,
+    .primaryButton:hover,
+    .secondaryButton:hover {
+        transform: none;
+    }
+
+}
+
+/* =========================================
+   MOBILE MENU BUTTON
+========================================= */
+
+.menuToggle {
+    display: none;
+
+    width: 48px;
+    height: 48px;
+
+    padding: 0;
+
+    background: transparent;
+    border: 0;
+
+    cursor: pointer;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 5px;
+}
+
+.menuToggle span {
+    display: block;
+
+    width: 24px;
+    height: 2px;
+
+    background-color: #f4f4f5;
+
+    border-radius: 999px;
+
+    transition:
+        transform 200ms ease,
+        opacity 200ms ease;
+}
+
+
+/* Hamburger → X */
+
+.menuToggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menuToggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menuToggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* Active navigation section */
+
+.navBarLinks a.active {
+    color: #c4b5fd;
+}
+
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .menuToggle {
+        display: flex;
+    }
+
+    .navBarLinks {
+        position: absolute;
+
+        top: 64px;
+        left: 0;
+
+        width: 100%;
+
+        padding: 1.5rem;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 0;
+
+        background-color: rgba(9, 9, 11, 0.98);
+
+        border-bottom: 1px solid #27272a;
+
+        opacity: 0;
+        visibility: hidden;
+
+        transform: translateY(-10px);
+
+        transition:
+            opacity 180ms ease,
+            transform 180ms ease,
+            visibility 180ms ease;
+    }
+
+    .navBarLinks.open {
+        opacity: 1;
+        visibility: visible;
+
+        transform: translateY(0);
+    }
+
+    .navBarLinks li {
+        width: 100%;
+    }
+
+    .navBarLinks a {
+        display: block;
+
+        width: 100%;
+
+        padding: 1rem;
+
+        font-size: 1rem;
+
+        border-radius: 6px;
+    }
+
+    .navBarLinks a:hover {
+        background-color: #18181b;
+    }
+
+}
